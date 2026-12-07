@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About — Aurea Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="components/shared.css">
+<style>
+:root{--maroon:#550000;--blue:#111184;--black:#0a0a0a;--white:#fff;--bg:#550000;--fg:#fff;--muted:rgba(255,255,255,.82);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Jost','Helvetica Neue',Arial,sans-serif;font-weight:300;font-size:13px;line-height:1.9;letter-spacing:.04em}
+
+/* NAV + MENU overrides */
+.nav.stuck{background:#550000 !important}
+.menu-ov{background:#550000 !important}
+main{max-width:1100px;margin:0 auto;padding:0 24px}
+.intro{max-width:520px;margin:120px auto 0}
+h1{font-weight:300;font-size:20px;letter-spacing:.25em;text-transform:uppercase;text-align:center;margin:0 0 56px}
+.label{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55;margin:0 0 40px}
+.intro p{margin:0 0 28px;color:var(--muted)}
+.mail{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg);text-decoration:none;margin-top:44px}
+.facts{max-width:520px;margin:96px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;border-top:1px solid rgba(255,255,255,.3);padding-top:32px}
+.facts h2{font-weight:400;font-size:10px;letter-spacing:.25em;text-transform:uppercase;margin:0 0 6px}
+.facts p{margin:0;color:var(--muted);font-size:12px}
+.photo{margin:40px 0 0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 45%),radial-gradient(ellipse at 68% 30%,#c97a30 0%,#5a3414 45%,#0d0806 85%);color:var(--white);min-height:560px;display:flex;align-items:flex-end;padding:40px}
+.photo span{font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+.quote{max-width:520px;margin:96px auto 120px;text-align:center;font-family:"Instrument Sans",sans-serif;font-size:12px;letter-spacing:.02em;color:var(--white)}
+@media(max-width:700px){.intro{margin-top:56px}.facts{grid-template-columns:1fr;gap:24px}.photo{min-height:300px}}
+</style>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <section class="intro">
+    <p class="label">( About )</p>
+    <p>We are a photo and video studio based in Central Luzon, working with couples and families who care about quiet, honest moments. Our approach is simple: small crew, natural light and very little direction.</p>
+    <p>Every wedding, portrait and short film is shot and edited by us from start to finish, so the story you receive is the one we saw.</p>
+    <a class="mail" href="mailto:hello@yourstudio.com">hello@yourstudio.com</a>
+  </section>
+
+
+</main>
+
+<div class="photo"><span>Replace with your photo</span></div>
+
+<p class="quote">ourofilms21@gmail.com</p>
+
+<div id="site-footer"></div>
+<script src="components/components.js"></script>
+
+</body>
+</html>

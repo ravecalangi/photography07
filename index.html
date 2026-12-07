@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurea Studio — Quiet Wedding Photography & Films</title>
+<meta name="description" content="Wedding photography and films, kept quiet. Based in New Zealand, available everywhere.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1b1f7a; --blue-deep:#10135a;
+    --maroon:#5a0f1f; --maroon-deep:#2c060f;
+    --black:#080808; --white:#fff; --paper:#f4f2ef;
+    --gutter:clamp(18px,2.4vw,40px);
+    --gap:clamp(140px,26vh,340px);
+    --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    --serif:"Instrument Serif",Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+  body{font-family:var(--sans);font-size:12.5px;line-height:1.55;letter-spacing:.01em;font-weight:400;background:var(--maroon);color:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:#fff;color:var(--maroon)}
+  .up{text-transform:uppercase;letter-spacing:.14em;font-size:10.5px}
+  .dim{opacity:.55}
+  .serif{font-family:var(--serif);font-style:italic;font-size:1.5em;letter-spacing:0;line-height:1}
+
+  .ph{position:relative;overflow:hidden;background:var(--g);background-image:var(--img,var(--g));background-size:cover;background-position:center;isolation:isolate}
+  .ph::after{content:"";position:absolute;inset:0;opacity:.2;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .ph span{position:absolute;left:10px;bottom:8px;z-index:2;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  .ph[style*="--img"] span{display:none}
+  .g1{--g:radial-gradient(110% 90% at 30% 20%,#3a40c4,#1b1f7a 50%,#080a30)}
+  .g2{--g:radial-gradient(100% 80% at 70% 25%,#a52a45,#5a0f1f 55%,#1c0409)}
+  .g3{--g:linear-gradient(160deg,#ece8e2,#bcb6ae 50%,#55524d)}
+  .g4{--g:radial-gradient(90% 90% at 50% 40%,#303030,#080808 78%)}
+  .g5{--g:linear-gradient(200deg,#2a2fa0,#10135a 55%,#050620)}
+  .g6{--g:radial-gradient(110% 80% at 20% 80%,#8a1c35,#2c060f 60%,#080808)}
+
+  .rv{opacity:0;transform:translateY(24px);transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  /* NAV */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(var(--gutter)*.9) var(--gutter);color:#fff;background:transparent;border-bottom:1px solid transparent;transition:background .5s ease,padding .5s ease,border-color .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+  .nav.hide{transform:translateY(-100%)}
+  .nav.stuck{background:var(--maroon);padding-top:calc(var(--gutter)*.55);padding-bottom:calc(var(--gutter)*.55);border-bottom-color:rgba(255,255,255,.14)}
+  .nav .brand{font-family:var(--serif);font-size:clamp(22px,2.3vw,34px);letter-spacing:.06em;line-height:1;text-transform:uppercase;white-space:nowrap}
+  .nav .inq{justify-self:end;cursor:pointer}
+  .nav .menu-btn,.menu-ov .close{background:none;border:0;color:inherit;font-family:inherit;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:0;justify-self:start}
+  .nav .menu-btn,.nav .inq{opacity:.8;transition:opacity .3s}
+  .nav .menu-btn:hover,.nav .inq:hover{opacity:1}
+  .nav a:focus-visible,.nav button:focus-visible,.menu-ov a:focus-visible,.menu-ov button:focus-visible{outline:1px solid #fff;outline-offset:4px}
+
+  /* MENU OVERLAY */
+  .menu-ov{position:fixed;inset:0;z-index:40;background:var(--maroon);color:#fff;padding:calc(var(--gutter)*.9) var(--gutter) var(--gutter);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
+  .menu-ov.open{opacity:1;visibility:visible;transition:opacity .6s ease}
+  .menu-ov .top{display:flex;align-items:center;min-height:34px}
+  .menu-ov ul{list-style:none;margin:auto 0;padding-left:clamp(0px,8vw,160px)}
+  .menu-ov li a{cursor:pointer;display:inline-block;font-family:var(--sans);font-weight:300;text-transform:uppercase;font-size:clamp(16px,1.8vw,26px);line-height:1.3;letter-spacing:0;opacity:.55;transition:opacity .3s,transform .6s cubic-bezier(.2,.7,.2,1)}
+  .menu-ov li a:hover{opacity:1;transform:translateX(14px)}
+  .menu-ov .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;opacity:.5;margin-top:auto}
+
+  /* HERO */
+  .hero{position:relative;min-height:100svh;background:var(--maroon);color:#fff;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);padding:var(--gutter);align-items:center}
+  .hero .txt{grid-column:2/5;align-self:end;padding-bottom:12vh}
+  .hero .txt p{max-width:30ch;opacity:.85}
+  .hero .txt .up{display:block;color:#e0566f;margin-bottom:18px}
+  .hero .pic{grid-column:6/10;aspect-ratio:3/4;max-height:78svh;justify-self:center;width:100%}
+  .hero .meta{grid-column:11/13;align-self:end;text-align:right;padding-bottom:12vh}
+  .hero .line{position:absolute;left:50%;bottom:0;width:1px;height:10vh;background:rgba(255,255,255,.35)}
+
+  /* INTRO */
+  .intro{padding:var(--gap) var(--gutter);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter)}
+  .intro .l{grid-column:2/5}
+  .intro p{grid-column:7/11;font-size:clamp(14px,1.15vw,17px);line-height:1.6;max-width:42ch}
+  .intro p em{font-family:var(--serif);font-size:1.4em;color:#e0566f;line-height:1}
+
+  /* STORIES */
+  .story{padding:0 var(--gutter) var(--gap);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);align-items:start}
+  .story .cap{display:flex;flex-direction:column;gap:3px}
+  .story .cap b{font-weight:500}
+  .s1 .a{grid-column:2/6;aspect-ratio:4/5}
+  .s1 .cap{grid-column:2/6;margin-top:14px}
+  .s1 .b{grid-column:9/12;aspect-ratio:3/4;margin-top:34vh}
+  .s2 .a{grid-column:4/10;aspect-ratio:16/10}
+  .s2 .cap{grid-column:4/10;margin-top:14px;flex-direction:row;justify-content:space-between}
+  .s3 .a{grid-column:1/4;aspect-ratio:3/4;margin-top:20vh}
+  .s3 .b{grid-column:6/12;aspect-ratio:4/5}
+  .s3 .cap{grid-column:6/12;margin-top:14px}
+  .s3 .a+.b{grid-row:1}
+
+  /* FULL-BLEED */
+  .bleed{height:min(100vh,900px);margin-bottom:var(--gap)}
+  .bleed .ph{width:100%;height:100%}
+  .bleedcap{display:flex;justify-content:space-between;padding:12px var(--gutter) 0;margin-top:calc(var(--gap)*-1)}
+
+  /* FILMS */
+  .films{background:var(--blue);color:#fff;padding:var(--gap) var(--gutter);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter)}
+  .films .head{grid-column:2/5}
+  .films .head p{margin-top:18px;max-width:28ch;opacity:.8}
+  .films .stage{grid-column:6/12}
+  .player{aspect-ratio:16/9;cursor:pointer}
+  .player .play{position:absolute;inset:0;display:grid;place-items:center;z-index:3}
+  .player .play i{width:58px;aspect-ratio:1;border:1px solid rgba(255,255,255,.8);border-radius:50%;display:grid;place-items:center;transition:background .4s,transform .5s}
+  .player .play i::after{content:"";margin-left:3px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff;transition:border-color .3s}
+  .player:hover .play i{background:#fff;transform:scale(1.12)}
+  .player:hover .play i::after{border-left-color:var(--blue)}
+  .reel{margin-top:60px}
+  .reel button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:36px 1fr auto;gap:12px;padding:16px 0;border-top:1px solid rgba(255,255,255,.25);transition:padding .5s,opacity .3s;opacity:.6}
+  .reel button:last-child{border-bottom:1px solid rgba(255,255,255,.25)}
+  .reel button:hover,.reel button.on{opacity:1;padding-left:14px}
+  .reel button:focus-visible{outline:1px solid #fff;outline-offset:3px}
+
+  /* OFFER */
+  .offer{padding:var(--gap) var(--gutter);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter)}
+  .offer .l{grid-column:2/5}
+  .offer ul{grid-column:7/12;list-style:none}
+  .offer li{padding:0 0 clamp(60px,10vh,130px)}
+  .offer li:last-child{padding-bottom:0}
+  .offer h3{font-weight:400;font-size:clamp(20px,2vw,30px);letter-spacing:-.02em;line-height:1.1;margin-bottom:14px}
+  .offer li p{max-width:38ch;opacity:.7}
+
+  /* QUOTE */
+  .quote{background:var(--maroon-deep);color:#fff;padding:var(--gap) var(--gutter);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);align-items:end}
+  .quote .ph{grid-column:2/5;aspect-ratio:3/4}
+  .quote blockquote{grid-column:7/12;padding-bottom:2vh}
+  .quote blockquote p{font-size:clamp(17px,1.7vw,26px);line-height:1.35;letter-spacing:-.01em;max-width:30ch}
+  .quote blockquote p em{font-family:var(--serif);font-size:1.25em}
+  .quote cite{display:block;margin-top:28px;font-style:normal;opacity:.7}
+
+  /* FOOTER */
+  footer{background:var(--maroon);color:rgba(255,255,255,.5);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);align-items:end;padding:calc(var(--gutter)*2) var(--gutter) calc(var(--gutter)*1.4);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+  footer span:first-child{grid-column:2/5}
+  footer div{grid-column:5/9;display:flex;justify-content:center;gap:28px}
+  footer span:last-child{grid-column:9/12;text-align:right}
+  footer .cc{width:1.2em;height:1.2em;margin-right:.6em;vertical-align:-.26em;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round}
+  footer a{transition:color .3s}
+  footer a:hover{color:#fff}
+
+  /* MUSIC */
+  .music{position:fixed;left:var(--gutter);bottom:calc(var(--gutter)*.9 + env(safe-area-inset-bottom,0px));z-index:30;background:none;border:0;padding:0;font:inherit;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;mix-blend-mode:difference;opacity:.8;cursor:pointer;transition:opacity .3s;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+  .music:hover{opacity:1}
+  .music:focus-visible{outline:1px solid #fff;outline-offset:4px}
+
+  @media (max-width:860px){
+    .music{left:auto;right:var(--gutter)}
+    :root{--gap:clamp(100px,18vh,180px)}
+    .hero{display:flex;flex-direction:column;justify-content:flex-end;gap:40px;padding-top:90px}
+    .hero .pic{order:-1;width:68%;max-height:none;margin:60px auto 0}
+    .hero .txt,.hero .meta{padding:0;text-align:left;align-self:stretch}
+    .hero .line{display:none}
+    .intro .l,.offer .l,.films .head{grid-column:1/13;margin-bottom:28px}
+    .intro p,.offer ul{grid-column:3/13}
+    .s1 .a{grid-column:1/10}.s1 .cap{grid-column:1/10}.s1 .b{grid-column:6/13;margin-top:80px}
+    .s2 .a,.s2 .cap{grid-column:1/13}
+    .s3 .a{grid-column:1/6;margin-top:0;grid-row:2}.s3 .b,.s3 .cap{grid-column:3/13}
+    .s3 .a{margin-top:80px}
+    .films .stage{grid-column:1/13;margin-top:50px}
+    .quote .ph{grid-column:1/8}.quote blockquote{grid-column:1/13;margin-top:50px}
+    footer span:first-child,footer div,footer span:last-child{grid-column:1/13;text-align:left;justify-content:flex-start}
+    footer{row-gap:8px;padding:44px var(--gutter) calc(36px + env(safe-area-inset-bottom,0px))}
+    .quote{padding-bottom:calc(var(--gap)*.45)}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="txt">
+    <span class="up">Photography + Films</span>
+    <p>Quiet, honest wedding stories on film and digital. Based in New Zealand, available everywhere.</p>
+  </div>
+  <div class="ph pic g1"><span>Hero portrait 3:4</span></div>
+  <div class="meta up dim">Now booking<br>2027 — 2028</div>
+  <div class="line"></div>
+</section>
+
+<!-- INTRO -->
+<section class="intro" id="about">
+  <div class="l up dim">( About )</div>
+  <p class="rv">We don't direct the day, we <em>keep</em> it. Real laughter, shaky hands, the tita crying before you do. Your wedding, exactly as it felt.</p>
+</section>
+
+<!-- STORIES -->
+<section id="stories">
+  <div class="story s1">
+    <div class="ph a rv g2"><span>Portrait 4:5</span></div>
+    <div class="ph b rv g3"><span>Portrait 3:4</span></div>
+    <div class="cap rv"><b>Kiara + Miguel</b><span class="dim">Tagaytay — Nov 2026</span></div>
+  </div>
+
+  <div class="story s2">
+    <div class="ph a rv g4"><span>Landscape 16:10</span></div>
+    <div class="cap rv"><b>Bea + Joaquin</b><span class="dim">Intramuros — Mar 2026</span></div>
+  </div>
+
+  <div class="story s3">
+    <div class="ph a rv g5"><span>Portrait 3:4</span></div>
+    <div class="ph b rv g6"><span>Portrait 4:5</span></div>
+    <div class="cap rv"><b>Tricia + Marco</b><span class="dim">Batangas — Jan 2026</span></div>
+  </div>
+
+  <div class="bleed" id="gallery"><div class="ph g1 rv"><span>Full-bleed landscape</span></div></div>
+</section>
+
+<!-- FILMS -->
+<section class="films" id="films">
+  <div class="head">
+    <div class="up" style="opacity:.7">( Films )</div>
+    <p class="rv">Highlight films and full features, cut to feel like a memory instead of a recap.</p>
+  </div>
+  <div class="stage">
+    <div class="ph player g2 rv" id="player" role="button" tabindex="0" aria-label="Play film"><div class="play"><i></i></div><span id="now">Kiara + Miguel — 4:12</span></div>
+    <div class="reel" id="reel">
+      <button class="on" data-now="Kiara + Miguel — 4:12" data-g="g2"><span class="dim">01</span><span>Kiara + Miguel</span><span class="dim">Tagaytay</span></button>
+      <button data-now="Bea + Joaquin — 3:48" data-g="g4"><span class="dim">02</span><span>Bea + Joaquin</span><span class="dim">Intramuros</span></button>
+      <button data-now="Tricia + Marco — 2:30" data-g="g6"><span class="dim">03</span><span>Tricia + Marco</span><span class="dim">Batangas</span></button>
+      <button data-now="Lia + Paolo — 18:00" data-g="g5"><span class="dim">04</span><span>Lia + Paolo</span><span class="dim">Cebu</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer" id="offer">
+  <div class="l up dim">( Services )</div>
+  <ul>
+    <li class="rv"><h3>Photography</h3><p>Film and digital coverage from getting ready to the last dance. Full gallery in 4 to 6 weeks.</p></li>
+    <li class="rv"><h3>Films</h3><p>A highlight film, a full feature, and a same-day edit for the reception.</p></li>
+    <li class="rv"><h3>Both, together</h3><p>One team, one vision, one quiet presence on your day.</p></li>
+  </ul>
+</section>
+
+<!-- QUOTE -->
+<section class="quote">
+  <div class="ph g3 rv"><span>Couple portrait 3:4</span></div>
+  <blockquote class="rv">
+    <p>"I forgot they were even there. Then we saw the film and <em>felt everything again.</em>"</p>
+    <cite class="up">Kiara + Miguel</cite>
+  </blockquote>
+</section>
+
+</main>
+
+<div id="site-footer"></div>
+<script src="components/components.js"></script>
+
+</body>
+</html>

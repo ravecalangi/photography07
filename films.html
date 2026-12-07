@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Films — Aurea Studio</title>
+<meta name="color-scheme" content="dark">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="components/shared.css">
+<style>
+:root{--pad:28px;--gap:4px;color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{background:#000}
+body{margin:0;background:#000;color:#fff;font-family:"Jost",Futura,"Century Gothic",sans-serif}
+a{color:inherit;text-decoration:none}
+
+main{padding:0 var(--pad)}
+.nav{background:#000 !important;border-bottom-color:transparent !important}
+.nav.stuck{border-bottom-color:rgba(255,255,255,.1) !important}
+.menu-ov{background:#000 !important}
+footer{display:none}
+.films-foot{position:relative;padding:80px 0;display:flex;align-items:center;justify-content:center;background:#000}
+.films-foot span{font-family:"Instrument Sans",sans-serif;font-size:12px;letter-spacing:.02em;color:rgba(255,255,255,.4)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:140px}
+.film{margin:0;position:relative;overflow:hidden;background:#0b0b0b;cursor:pointer;outline:none}
+.film img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0b0b0b;
+  filter:grayscale(0);transition:filter .4s ease}
+.film figcaption{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:16px;text-align:center;color:#fff;font-size:20px;letter-spacing:.14em;text-transform:uppercase;
+  opacity:0;transition:opacity .4s ease;pointer-events:none}
+.film:hover img,.film:focus img,.film:focus-visible img{filter:grayscale(1)}
+.film:hover figcaption,.film:focus figcaption,.film:focus-visible figcaption{opacity:1}
+
+@media (max-width:1000px){:root{--pad:20px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){
+  :root{--pad:14px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main><div class="grid" id="grid"></div></main>
+
+<div id="site-footer"></div>
+
+<div class="films-foot">
+  <span>ourofilms21@gmail.com</span>
+</div>
+
+<script src="components/components.js"></script>
+
+<script>
+/* Para sa totoong photos: lagyan ng  img:"images/mika-jarrel.jpg"  ang entry. Kapag wala, gradient placeholder ang lalabas. */
+var films=[
+ {n:"Mika & Jarrel",p:"Tagaytay",y:2026,c:["#c9792b","#3a1a0c","#0c0604"]},
+ {n:"Andrea & Miguel",p:"Batangas",y:2026,c:["#4f7a9a","#10202e","#04080c"]},
+ {n:"Bea & Carlo",p:"Baguio",y:2026,c:["#9a8a6a","#2b2619","#0a0905"]},
+ {n:"Isabel & Daniel",p:"Intramuros, Manila",y:2025,c:["#a8475a","#2c0c16","#0b0306"]},
+ {n:"Nina & Paolo",p:"Palawan",y:2025,c:["#2d8a86","#082a2c","#020c0c"]},
+ {n:"Sofia & Rafael",p:"Cebu",y:2025,c:["#d9a35c","#4a2a12","#0e0804"]},
+ {n:"Lia & Enzo",p:"Subic Bay",y:2025,c:["#6f6a9e","#1a1830","#06050c"]},
+ {n:"Camille & Josh",p:"Antipolo",y:2025,c:["#b9b4a8","#34322c","#0b0b09"]},
+ {n:"Tala & Gabriel",p:"Siargao",y:2024,c:["#3c9a6a","#0d2e1d","#030d07"]},
+ {n:"Hannah & Luis",p:"Laguna",y:2024,c:["#d27d5a","#3d170c","#0d0503"]},
+ {n:"Joy & Marco",p:"Bulacan",y:2024,c:["#8a8f9c","#20242c","#07080a"]},
+ {n:"Elise & Tomas",p:"Vigan",y:2024,c:["#b58a3c","#352207","#0b0702"]},
+ {n:"Reina & Daven",p:"Boracay",y:2024,c:["#3a8fc4","#0c1e2e","#030810"]},
+ {n:"Ara & Matteo",p:"Iloilo",y:2024,c:["#c47a3a","#2e1a0a","#100804"]},
+ {n:"Lena & Franz",p:"Davao",y:2023,c:["#6a9a5a","#182810","#060e04"]},
+ {n:"Carla & Gio",p:"Naga, Bicol",y:2023,c:["#9a5a7a","#28101c","#0e0408"]},
+ {n:"Iris & Rafa",p:"La Union",y:2023,c:["#5a7a9a","#101e28","#040810"]},
+ {n:"Mia & Caleb",p:"Cagayan de Oro",y:2023,c:["#c4a03a","#2e260a","#100e04"]},
+ {n:"Sage & Anton",p:"Batangas",y:2023,c:["#7a5a9a","#1c1028","#080410"]},
+ {n:"Liza & Renz",p:"Quezon City",y:2023,c:["#9a7a5a","#281e10","#100c04"]},
+ {n:"Dana & Felix",p:"Zamboanga",y:2022,c:["#5a9a7a","#102820","#04100c"]},
+ {n:"Tin & Marco",p:"Pampanga",y:2022,c:["#9a5a5a","#280f0f","#100404"]},
+ {n:"Gab & Trisha",p:"Makati",y:2022,c:["#7a7a9a","#181828","#060610"]},
+ {n:"Nico & Berna",p:"Dumaguete",y:2022,c:["#5a8a9a","#102228","#040c10"]}
+];
+
+function placeholder(c){
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">'+
+  '<defs><radialGradient id="a" cx="72%" cy="28%" r="60%"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[0]+'" stop-opacity="0"/></radialGradient>'+
+  '<radialGradient id="b" cx="18%" cy="88%" r="65%"><stop offset="0" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[1]+'" stop-opacity="0"/></radialGradient></defs>'+
+  '<rect width="1600" height="900" fill="'+c[2]+'"/><rect width="1600" height="900" fill="url(#b)"/><rect width="1600" height="900" fill="url(#a)"/></svg>';
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+
+var grid=document.getElementById("grid");
+films.forEach(function(f){
+  var fig=document.createElement("figure");
+  fig.className="film";
+  fig.tabIndex=0;
+  var img=document.createElement("img");
+  img.alt=f.n+" wedding film";
+  img.loading="lazy";
+  img.src=f.img||placeholder(f.c);
+  img.onerror=function(){img.onerror=null;img.src=placeholder(f.c)};
+  var cap=document.createElement("figcaption");
+  cap.textContent=f.n.replace(" & "," // ");
+  fig.appendChild(img);fig.appendChild(cap);
+  grid.appendChild(fig);
+});
+</script>
+</body>
+</html>

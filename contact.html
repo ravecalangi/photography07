@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Karla:wght@300;400;500&family=Inconsolata:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="components/shared.css">
+<style>
+  :root {
+    --bg: #fff;
+    --red: #000;
+    --red-soft: rgba(0, 0, 0, .28);
+    --text: #000;
+    --sans: "Karla", "Helvetica Neue", Arial, sans-serif;
+    --mono: "Inconsolata", "Courier New", monospace;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: var(--bg); }
+  body { font-family: var(--sans); color: var(--red); -webkit-font-smoothing: antialiased; }
+
+  .nav{background:#fff !important;border-bottom-color:transparent !important;color:#000 !important}
+  .nav.stuck{border-bottom-color:rgba(0,0,0,.1) !important}
+  .menu-ov{background:#fff !important;color:#000 !important}
+  .music{mix-blend-mode:normal !important;color:#000 !important}
+
+  /* footer: white bg, black text */
+  #site-footer, #site-footer > *{background:#fff !important;color:#000 !important;border-top-color:rgba(0,0,0,.1) !important}
+  #site-footer a, #site-footer p, #site-footer span, #site-footer li, #site-footer small,
+  #site-footer h1, #site-footer h2, #site-footer h3, #site-footer h4, #site-footer div{color:#000 !important}
+
+  /* layout: mas mababa + mas malaki yung image */
+  .contact {
+    max-width: 1400px;
+    margin: 80px auto 0;
+    padding: 230px 56px 180px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact__form{font-family:"Inter Tight",system-ui,-apple-system,sans-serif}
+  .contact__form { margin-top: -110px; }
+  .contact__intro {
+    font-size: 15px;
+    letter-spacing: .06em;
+    margin-bottom: 72px;
+  }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 52px 32px; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field--full { grid-column: 1 / -1; }
+
+  label { font-size: 12px; letter-spacing: .08em; }
+
+  input, textarea {
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--text);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--red-soft);
+    border-radius: 0;
+    padding: 8px 0 10px;
+    width: 100%;
+    outline: none;
+    transition: border-color .25s;
+  }
+  textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+  input:focus, textarea:focus { border-bottom-color: var(--red); }
+  input:focus-visible, textarea:focus-visible { border-bottom-width: 2px; padding-bottom: 9px; }
+  ::placeholder { color: rgba(0, 0, 0, .3); }
+  input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; }
+
+  .submit-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 24px; margin-top: 12px; }
+  button {
+    font-family: var(--sans);
+    font-size: 14px;
+    letter-spacing: .08em;
+    color: var(--red);
+    background: transparent;
+    border: 1px solid var(--red);
+    padding: 14px 44px;
+    cursor: pointer;
+    transition: background .25s, color .25s;
+  }
+  button:hover { background: var(--red); color: #fff; }
+  button:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+  .status { font-family: var(--mono); font-size: 14px; color: var(--text); }
+
+  /* right: image */
+  .contact__image { aspect-ratio: 4 / 5; width: 100%; background: #120705; overflow: hidden; }
+  .contact__image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* gradient placeholder */
+  .contact__ph {
+    width: 100%; height: 100%;
+    background:
+      radial-gradient(ellipse 75% 60% at 70% 26%, rgba(206,126,96,.95) 0%, rgba(176,98,72,.55) 32%, rgba(120,60,40,0) 70%),
+      radial-gradient(ellipse 70% 55% at 8% 96%, #3d1a11 0%, rgba(61,26,17,0) 70%),
+      radial-gradient(ellipse 120% 45% at 50% 118%, #080302 0%, rgba(8,3,2,0) 75%),
+      linear-gradient(180deg, #2b130c 0%, #140806 100%);
+  }
+
+  @media (max-width: 1100px) {
+    .contact { gap: 72px; padding: 200px 40px 140px; }
+  }
+  @media (max-width: 860px) {
+    .contact { grid-template-columns: 1fr; gap: 72px; padding: 150px 24px 100px; }
+    .contact__form { margin-top: 0; }
+    .contact__intro { margin-bottom: 56px; }
+    .contact__image { order: 2; }
+  }
+  @media (max-width: 480px) {
+    form { grid-template-columns: 1fr; gap: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<section class="contact" id="contact">
+
+  <div class="contact__form">
+    <p class="contact__intro">Let’s talk about your wedding</p>
+
+    <form id="contact-form" novalidate>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="partner">Partner’s full name</label>
+        <input id="partner" name="partner" type="text" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="phone">Phone number</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel">
+      </div>
+
+      <div class="field">
+        <label for="based">Where are you based</label>
+        <input id="based" name="based" type="text">
+      </div>
+      <div class="field">
+        <label for="package">Package you’re interested in</label>
+        <input id="package" name="package" type="text">
+      </div>
+
+      <div class="field">
+        <label for="location">Wedding location</label>
+        <input id="location" name="location" type="text">
+      </div>
+      <div class="field">
+        <label for="date">Wedding date</label>
+        <input id="date" name="date" type="date">
+      </div>
+
+      <div class="field field--full">
+        <label for="story">Tell me about your wedding</label>
+        <textarea id="story" name="story" rows="4"></textarea>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit">Submit</button>
+        <span class="status" id="status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+  </div>
+
+  <div class="contact__image">
+    <!-- Gradient placeholder. Pag may photo na: palitan ng <img alt="" src="photo.jpg"> -->
+    <div class="contact__ph" role="img" aria-label=""></div>
+  </div>
+
+</section>
+
+<div id="site-footer"></div>
+<script src="components/components.js"></script>
+
+<script>
+  // Demo lang: palitan ng actual submit (Formspree, EmailJS, backend, etc.)
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      status.textContent = 'Please fill in name, partner’s name and email.';
+      form.reportValidity();
+      return;
+    }
+    status.textContent = 'Thank you, we’ll be in touch soon.';
+    form.reset();
+  });
+</script>
+</body>
+</html>
