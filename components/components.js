@@ -53,6 +53,7 @@
     target.innerHTML = html;
     initNav();
     initMenu();
+    markCurrentPage();
   }
 
   // ── Inject footer ─────────────────────────────────────────────
@@ -181,6 +182,30 @@
     chk();
   }
 
+  // ── Current page indicator in the menu ───────────────────────
+  function markCurrentPage() {
+    // "/about.html", "/about" and "about.html" all become "about"
+    function pageName(path) {
+      return path.split('/').pop().replace(/\.html$/, '') || 'index';
+    }
+    var here = pageName(window.location.pathname);
+    if (/^couple\d+$/.test(here)) here = 'stories';   // story pages belong to Stories
+
+    document.querySelectorAll('#menu li a').forEach(function (a) {
+      if (pageName(a.getAttribute('href')) === here) a.setAttribute('aria-current', 'page');
+    });
+
+    // Styles live here so every page gets them, including ones without shared.css.
+    // currentColor keeps each page's own menu color.
+    var style = document.createElement('style');
+    style.textContent =
+      '.menu-ov li a{position:relative}' +
+      '.menu-ov li a[aria-current="page"]{opacity:1}' +
+      '.menu-ov li a[aria-current="page"]::before{content:"";position:absolute;' +
+      'right:calc(100% + 12px);top:50%;width:18px;height:1px;background:currentColor}';
+    document.head.appendChild(style);
+  }
+
   // ── Menu overlay ──────────────────────────────────────────────
   function initMenu() {
     var o = document.getElementById('menu');
@@ -188,7 +213,21 @@
     var c = document.getElementById('menuClose');
     if (!o || !t || !c) return;
 
+    // Put Close exactly where Menu is, whatever the page CSS says
+    function placeClose() {
+      var r = t.getBoundingClientRect();
+      c.style.position = 'fixed';
+      c.style.top = r.top + 'px';
+      c.style.left = r.left + 'px';
+      c.style.height = r.height + 'px';
+      c.style.margin = '0';
+    }
+    window.addEventListener('resize', function () {
+      if (o.classList.contains('open')) placeClose();
+    });
+
     function set(v) {
+      if (v) placeClose();
       o.classList.toggle('open', v);
       t.setAttribute('aria-expanded', v);
       document.body.style.overflow = v ? 'hidden' : '';

@@ -7,7 +7,7 @@
 <meta name="description" content="Wedding photography and films, kept quiet. Based in New Zealand, available everywhere.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
     --blue:#1b1f7a; --blue-deep:#10135a;
@@ -121,13 +121,15 @@
   .offer h3{font-weight:400;font-size:clamp(20px,2vw,30px);letter-spacing:-.02em;line-height:1.1;margin-bottom:14px}
   .offer li p{max-width:38ch;opacity:.7}
 
-  /* QUOTE */
-  .quote{background:var(--maroon-deep);color:#fff;padding:var(--gap) var(--gutter);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);align-items:end}
-  .quote .ph{grid-column:2/5;aspect-ratio:3/4}
-  .quote blockquote{grid-column:7/12;padding-bottom:2vh}
-  .quote blockquote p{font-size:clamp(17px,1.7vw,26px);line-height:1.35;letter-spacing:-.01em;max-width:30ch}
-  .quote blockquote p em{font-family:var(--serif);font-size:1.25em}
-  .quote cite{display:block;margin-top:28px;font-style:normal;opacity:.7}
+  /* BANNER */
+  .banner{position:relative;display:grid;place-items:center;min-height:70svh;padding:120px var(--gutter);text-align:center;color:#fff}
+  .banner .bg{position:absolute;inset:0}
+  .banner .bg::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.2)}
+  .banner .inner{position:relative;z-index:1}
+  .banner h2{font-family:"Instrument Sans",system-ui,sans-serif;font-style:italic;font-weight:400;font-size:clamp(32px,4.5vw,64px);line-height:1.1}
+  .banner .btn{display:inline-block;margin-top:36px;padding:15px 34px;border:1px solid rgba(255,255,255,.7);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;transition:background .4s,color .4s}
+  .banner .btn:hover{background:#fff;color:var(--maroon)}
+  .banner .btn:focus-visible{outline:1px solid #fff;outline-offset:4px}
 
   /* FOOTER */
   footer{background:var(--maroon);color:rgba(255,255,255,.5);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);align-items:end;padding:calc(var(--gutter)*2) var(--gutter) calc(var(--gutter)*1.4);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
@@ -157,10 +159,8 @@
     .s3 .a{grid-column:1/6;margin-top:0;grid-row:2}.s3 .b,.s3 .cap{grid-column:3/13}
     .s3 .a{margin-top:80px}
     .films .stage{grid-column:1/13;margin-top:50px}
-    .quote .ph{grid-column:1/8}.quote blockquote{grid-column:1/13;margin-top:50px}
     footer span:first-child,footer div,footer span:last-child{grid-column:1/13;text-align:left;justify-content:flex-start}
     footer{row-gap:8px;padding:44px var(--gutter) calc(36px + env(safe-area-inset-bottom,0px))}
-    .quote{padding-bottom:calc(var(--gap)*.45)}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}*{transition-duration:.01ms!important}}
 </style>
@@ -237,13 +237,13 @@
   </ul>
 </section>
 
-<!-- QUOTE -->
-<section class="quote">
-  <div class="ph g3 rv"><span>Couple portrait 3:4</span></div>
-  <blockquote class="rv">
-    <p>"I forgot they were even there. Then we saw the film and <em>felt everything again.</em>"</p>
-    <cite class="up">Kiara + Miguel</cite>
-  </blockquote>
+<!-- BANNER -->
+<section class="banner">
+  <div class="ph bg g6"></div>
+  <div class="inner rv">
+    <h2>Tell us about your day.</h2>
+    <a class="btn" href="contact.html">Contact us</a>
+  </div>
 </section>
 
 </main>

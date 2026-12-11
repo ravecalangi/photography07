@@ -6,7 +6,7 @@
 <title>Services &amp; FAQs — Aurea Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="components/shared.css">
 <style>
 :root{
@@ -74,24 +74,28 @@ a{color:inherit}
 .cover span{color:var(--ink);opacity:.6}
 
 /* faq */
-.faq{padding-block:clamp(96px,16vh,170px) 96px;row-gap:40px;align-items:start}
-.faq h2{grid-column:1/4;margin:0;font-size:16px;font-weight:400}
-.car{grid-column:4/13;min-width:0}
-.track{position:relative;display:flex;gap:40px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain;touch-action:pan-y pan-x}
-.track::after{content:"";flex:0 0 var(--end,0px)}
-.track::-webkit-scrollbar{display:none}
-.track.drag{scroll-snap-type:none;cursor:grabbing;user-select:none;scroll-behavior:auto}
-.card{flex:0 0 44%;scroll-snap-align:start;border-top:1px solid var(--line);padding-top:14px;max-width:420px}
-.card h3{margin:0 0 18px;font-size:14px;font-weight:600;max-width:300px}
-.card p{margin:0;font-size:14px}
-.ctrl{display:flex;align-items:center;gap:18px;margin-top:40px}
-.dots{display:flex;gap:8px;margin-right:auto}
-.dot{width:8px;height:8px;border-radius:50%;border:1px solid var(--ink);background:transparent;padding:0;cursor:pointer}
-.dot[aria-current="true"]{background:var(--ink)}
-.arrows{display:flex;gap:8px}
-.arr{width:36px;height:36px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
-.arr:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.faq{padding:64px max(var(--pad),9vw)}
+.faq-title{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(20px,6vw,112px);margin:0 0 40px;font-size:clamp(22px,2vw,30px);font-weight:400;line-height:1}
+.faq-title::before,.faq-title::after{content:"";border-top:1px solid currentColor}
+.slides{display:grid;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.slides.dragging{cursor:grabbing}
+.slide{grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(48px,7.5vw,144px);padding:16px 9% 40px;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s,transform .3s}
+.slide.on{visibility:visible;opacity:1}
+.label{display:block;margin-bottom:24px;font-size:14px;font-weight:600}
+.slide h3{margin:0;font-size:clamp(18px,1.6vw,26px);font-weight:400;line-height:1.25}
+.slide p{margin:0;max-width:460px;font-size:14px;line-height:1.7}
+.ctrl{display:flex;justify-content:space-between;align-items:center;border-top:1px solid currentColor;padding-top:24px}
+.arr{background:none;border:0;padding:8px 4px;color:inherit;cursor:pointer}
+.arr svg{display:block}
 .arr:disabled{opacity:.3;cursor:default}
+#count{font-weight:700;font-size:12px;letter-spacing:.35em}
+
+/* bold Q&A */
+.faq-title,.slide h3,.label,#count{font-weight:700}
+.slide p{font-weight:600}
+
+/* cover gradient */
+.cover{background:linear-gradient(135deg,#000000 0%,#3a3a3a 50%,#a8a8a8 100%)}
 
 /* footer */
 footer{padding-block:48px 20px;row-gap:56px}
@@ -104,15 +108,17 @@ footer .bottom a{color:var(--on-blue)}
 @media (max-width:900px){
   .top .tag{display:none}
   .top .brand{grid-column:1/8}.top nav{grid-column:8/13;gap:18px}
-  .banner h1,.banner p,.banner ul,.pkg h2,.tiers,.faq h2,.car,footer .brand,footer .links{grid-column:1/-1}
+  .banner h1,.banner p,.banner ul,.pkg h2,.tiers,footer .brand,footer .links{grid-column:1/-1}
   .tiers{grid-template-columns:1fr;gap:40px}
   .tier li{max-width:none}
-  .card{flex-basis:72%}
+  .faq-title{margin-bottom:48px}
+  .slide{grid-template-columns:1fr;row-gap:48px;padding:0 0 56px}
+  .label{margin-bottom:20px}
   .meta{font-size:11px}.meta span:nth-child(2){display:none}
   footer .links{margin-top:-24px}
   .cover{aspect-ratio:4/5}
 }
-@media (max-width:520px){.card{flex-basis:86%}.track{gap:24px}.meta span:nth-child(3){display:none}}
+@media (max-width:520px){.meta span:nth-child(3){display:none}}
 </style>
 </head>
 <body>
@@ -137,24 +143,18 @@ footer .bottom a{color:var(--on-blue)}
   <section class="wrap grid pkg" id="photovideo" aria-labelledby="h-pv"><h2 id="h-pv">Photo + Video</h2><div class="tiers" data-pkg="photovideo"></div></section>
 </div>
 
-<section id="cover" aria-label="Cover photo">
-  <div class="wrap meta" style="padding-top:16px"><span>OURO Weddings</span><span>Photography + Videography</span><span>New Zealand</span><span>Available everywhere</span></div>
-  <!-- To add the photo: set --cover:url(...) on .cover, or replace this block with an <img> -->
-  <div class="cover" role="img" aria-label="Cover photo"><span class="mono">Cover photo</span></div>
+<section id="cover" aria-label="Cover">
+  <div class="wrap meta"><span>OURO Weddings</span><span>Photography + Videography</span><span>New Zealand</span><span>Available everywhere</span></div>
+  <div class="cover" aria-hidden="true"></div>
 </section>
 
-<section class="wrap grid faq" id="faq" aria-labelledby="h-faq">
-  <h2 id="h-faq">FAQs</h2>
-  <div class="car">
-    <div class="track" id="track" tabindex="0" aria-label="Frequently asked questions"></div>
-    <div class="ctrl">
-      <div class="dots" id="dots" role="group" aria-label="Choose question"></div>
-      <span class="mono" id="count" aria-live="polite"></span>
-      <div class="arrows">
-        <button class="arr" id="prev" aria-label="Previous question"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 2 4 7l5 5"/></svg></button>
-        <button class="arr" id="next" aria-label="Next question"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="m5 2 5 5-5 5"/></svg></button>
-      </div>
-    </div>
+<section class="faq" id="faq" aria-labelledby="h-faq">
+  <h2 class="faq-title" id="h-faq">FAQs</h2>
+  <div class="slides" id="slides" aria-live="polite"></div>
+  <div class="ctrl">
+    <button class="arr" id="prev" aria-label="Previous question"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <span id="count"></span>
+    <button class="arr" id="next" aria-label="Next question"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
   </div>
 </section>
 
@@ -186,39 +186,66 @@ const FAQ=[
  ['What is your style?','Our style in photography and videography is a unique blend of documentary and cinematic techniques. We focus on capturing raw emotions and authentic moments as they unfold, ensuring that the essence of your special day is beautifully preserved. We strive to tell your story in a way that feels genuine and heartfelt, allowing you to relive those precious memories for years to come. By combining the spontaneity of documentary storytelling with the artistry of cinematic presentation.'],
  ['Do you shoot outside of New Zealand?','Absolutely, we’re available for shoots outside New Zealand. We believe that every destination offers unique opportunities for capturing breathtaking moments and telling beautiful stories. Whether it’s a destination wedding, an adventure elopement, or a big wedding, we would love to discuss how we can create stunning imagery together, no matter where in the world it may be.']
 ];
-const track=document.getElementById('track'),dots=document.getElementById('dots'),count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');
-track.innerHTML=FAQ.map(f=>`<article class="card"><h3>${f[0]}</h3><p>${f[1]}</p></article>`).join('');
-const cards=[...track.querySelectorAll('.card')],N=cards.length;
-dots.innerHTML=cards.map((_,i)=>`<button class="dot" aria-label="Question ${i+1}"></button>`).join('');
-const dotEls=[...dots.children];
-const idx=()=>{
-  const sl=track.scrollLeft;
-  let best=0,bestDist=Infinity;
-  cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft-sl);if(d<bestDist){bestDist=d;best=i;}});
-  return best;
-};
-function go(i){
-  const target=Math.max(0,Math.min(N-1,i));
-  track.scrollTo({left:cards[target].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const slides=document.getElementById('slides'),count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');
+slides.innerHTML=FAQ.map(f=>`<article class="slide"><div><span class="label">Q.</span><h3>${f[0]}</h3></div><div><span class="label">A.</span><p>${f[1]}</p></div></article>`).join('');
+const items=[...slides.children],N=items.length,two=n=>String(n).padStart(2,'0');
+let active=0,dragStart=null,currentOffset=0;
+
+function show(i,offset=0){
+  active=Math.max(0,Math.min(N-1,i));
+  items.forEach((el,k)=>{
+    const isActive=k===active;
+    el.classList.toggle('on',isActive);
+    if(isActive){
+      el.style.transform=`translateX(${offset}px)`;
+    }else{
+      el.style.transform='translateX(0)';
+    }
+  });
+  count.textContent=two(active+1)+' - '+two(N);
+  prev.disabled=active===0;next.disabled=active===N-1;
 }
-function sync(){const i=idx();dotEls.forEach((d,k)=>d.setAttribute('aria-current',k===i));count.textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');prev.disabled=i===0;next.disabled=i===N-1}
-/* end spacer: lets the last cards scroll all the way to the left edge */
-function pad(){
-  const gap=parseFloat(getComputedStyle(track).columnGap)||0;
-  track.style.setProperty('--end',Math.max(0,track.clientWidth-cards[0].offsetWidth-gap)+'px');
-  sync();
-}
-track.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
-prev.onclick=()=>go(idx()-1);next.onclick=()=>go(idx()+1);
-dotEls.forEach((d,k)=>d.onclick=()=>go(k));
-track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}});
-/* mouse drag (touch scrolls natively) */
-let down=false,sx=0,sl=0;
-track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=track.scrollLeft;track.classList.add('drag');track.setPointerCapture(e.pointerId)});
-track.addEventListener('pointermove',e=>{if(down)track.scrollLeft=sl-(e.clientX-sx)});
-const end=()=>{if(!down)return;down=false;track.classList.remove('drag');go(idx())};
-track.addEventListener('pointerup',end);track.addEventListener('pointercancel',end);
-addEventListener('resize',pad);pad();
+
+prev.onclick=()=>show(active-1);
+next.onclick=()=>show(active+1);
+
+/* Touch swipe */
+let sx=null;
+slides.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+slides.addEventListener('touchend',e=>{
+  const d=e.changedTouches[0].clientX-sx;
+  if(Math.abs(d)>50)show(active+(d<0?1:-1));
+});
+
+/* Mouse drag */
+slides.addEventListener('mousedown',e=>{
+  dragStart=e.clientX;
+  currentOffset=0;
+  slides.classList.add('dragging');
+  e.preventDefault();
+});
+
+document.addEventListener('mousemove',e=>{
+  if(dragStart!==null){
+    currentOffset=e.clientX-dragStart;
+    show(active,currentOffset);
+  }
+});
+
+document.addEventListener('mouseup',()=>{
+  if(dragStart!==null){
+    if(Math.abs(currentOffset)>80){
+      show(active+(currentOffset<0?1:-1));
+    }else{
+      show(active);
+    }
+    dragStart=null;
+    currentOffset=0;
+    slides.classList.remove('dragging');
+  }
+});
+
+show(0);
 </script>
 </body>
 </html>

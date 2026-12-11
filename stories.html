@@ -30,11 +30,10 @@ a{color:var(--fg);text-decoration:none}
 #site-footer footer a{color:#111184 !important}
 #site-footer footer a:hover{color:#000 !important}
 .wrap{padding:0 24px;padding-top:clamp(80px,10vw,120px)}
-.title{font-weight:400;font-size:19.5vw;line-height:.82;letter-spacing:-.04em;margin:28px 0 0;text-transform:uppercase;white-space:nowrap;overflow:hidden}
-.top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:0;align-items:start}
-.top nav{display:flex;flex-direction:column}
-.top p{margin:0;max-width:340px;font-size:11px}
-.top .r{justify-self:end}
+.title{font-weight:400;font-size:19.5vw;line-height:.82;letter-spacing:-.04em;margin:28px 0 0;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-align:center}
+.top{display:flex;flex-direction:column;align-items:center;gap:32px;margin-top:40px;text-align:center}
+.top nav{display:flex;flex-direction:column;align-items:center;font-weight:500}
+.top p{margin:0 auto;max-width:340px;font-size:11px;margin-top:20px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:120px 0 120px}
 .full{grid-column:1/-1}
 figure{margin:0}
@@ -50,7 +49,9 @@ figure:nth-of-type(5) .ph{background:linear-gradient(to top,rgba(0,0,0,.55),tran
 figure:nth-of-type(6) .ph{background:linear-gradient(to top,rgba(0,0,0,.55),transparent 45%),radial-gradient(ellipse at 68% 30%,#dfa05a 0%,#6a4720 45%,#0d0805 85%)}
 .end{margin:120px 0 0;padding:0 0 56px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
 @media(max-width:700px){
-.top{grid-template-columns:1fr;gap:14px}.top .r{justify-self:start}
+.top{flex-direction:column;gap:14px;align-items:center}
+.top nav{align-items:center}
+.top p{margin-top:14px}
 .grid{grid-template-columns:1fr;margin-top:72px;gap:40px}
 .cap{grid-template-columns:1fr 1fr;}.cap span:nth-child(3){grid-column:1/-1}
 .end{flex-direction:column;gap:8px}}

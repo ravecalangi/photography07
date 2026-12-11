@@ -3,199 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>gallery</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<title>Gallery — Aurea Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="components/shared.css">
 <style>
-:root{--c:#550000;--bg:#ffffff;--gap:10px;color-scheme:light}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--c);
-  font:300 11px/1.8 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
-  letter-spacing:.04em;text-transform:lowercase;-webkit-font-smoothing:antialiased}
-a,button{color:var(--c);font:inherit;letter-spacing:inherit;text-transform:inherit}
-a{text-decoration:none}
-a:hover{text-decoration:none}
-.wrap{max-width:1400px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
-header{display:flex;justify-content:space-between;gap:24px;padding:32px 0 0}
-nav{display:flex;gap:28px}
+  :root{
+    --maroon:#550000;
+    --white:#ffffff;
+    --gap:clamp(6px,1.3vw,25px);
+    --side:clamp(12px,3.4vw,65px);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--white);color:var(--maroon);font-family:"Cormorant Garamond",Garamond,"Times New Roman",serif}
+  
+  /* NAV overrides */
+  .nav{background:#fff !important;border-bottom-color:transparent !important;color:var(--maroon) !important}
+  .nav .menu-btn,.nav .brand,.nav .inq{color:var(--maroon) !important;opacity:1 !important}
+  .nav.stuck{border-bottom-color:rgba(85,0,0,.15) !important}
+  .menu-ov{background:#fff !important;color:var(--maroon) !important}
+  .menu-ov li a{color:var(--maroon) !important}
+  .menu-ov .close,.menu-ov .foot{color:var(--maroon) !important}
+  .music{mix-blend-mode:normal !important;color:var(--maroon) !important}
+  footer{background:#fff !important;color:var(--maroon) !important}
+  footer a{color:var(--maroon) !important}
+  footer a:hover{color:#000 !important}
+  
+  .page-header{text-align:center;padding:clamp(120px,15vw,180px) 20px clamp(48px,8vw,112px)}
+  .page-header h1{font-weight:400;font-size:clamp(2.2rem,5vw,4rem);letter-spacing:.2em;text-indent:.2em;text-transform:uppercase}
+  .page-header p{margin-top:12px;font-family:'Inter Tight',system-ui,sans-serif;font-style:normal;font-weight:300;font-size:0.85rem;letter-spacing:.02em;opacity:1;color:var(--maroon)}
 
-/* NAV overrides */
-.nav{background:#fff !important;border-bottom-color:transparent !important;color:var(--c) !important}
-.nav.stuck{border-bottom-color:rgba(85,0,0,.15) !important}
-.menu-ov{background:#fff !important;color:var(--c) !important}
-.music{mix-blend-mode:normal !important;color:var(--c) !important}
-footer{background:#fff !important;color:var(--c) !important}
-footer a{color:var(--c) !important}
-footer a:hover{color:#000 !important}
+  /* thin side rules, gaya ng nasa reference */
+  main{margin:0 calc(var(--side) * .42);padding:var(--gap) calc(var(--side) * .58)}
 
-.intro{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;
-  padding:clamp(96px,16vw,220px) 0 clamp(60px,8vw,120px)}
-.intro p{grid-column:1/span 4;margin:0;max-width:34ch}
-.intro .meta{grid-column:9/span 4;align-self:end;margin-bottom:-30px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+  .tile{position:relative;aspect-ratio:3/4;overflow:hidden;border:0;cursor:zoom-in;
+        color:var(--maroon);font-family:inherit;font-style:italic;font-size:1.4rem}
+  .tile span{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.4)}
+  .tile:hover{transform:scale(1.02);transition:transform .4s ease}
+  .tile:focus-visible{outline:2px solid var(--maroon);outline-offset:3px}
 
-/* collage: tight clusters (var(--gap)) separated by big empty space */
-.grid{display:flex;flex-direction:column;gap:0}
-.row{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);align-items:start;
-  margin-bottom:var(--mb,clamp(60px,9vw,140px))}
-.f{margin:0;min-width:0;grid-column:var(--s)/span var(--sp);grid-row:var(--r,1);margin-top:var(--mt,0px);
-  opacity:0;transform:translateY(12px);transition:opacity .9s ease,transform .9s ease}
-.f.in{opacity:1;transform:none}
-.f button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;text-align:left}
-.f img,.lb .stage img{
-  background:
-    linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 35%),
-    radial-gradient(ellipse at 70% 25%,var(--g,#c4722a) 0%,transparent 70%),
-    #0b0908}
-.f img{display:block;width:100%;height:auto}
-.f figcaption{margin-top:12px}
+  dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;background:var(--white);color:var(--maroon)}
+  dialog[open]{display:grid;grid-template:1fr auto / 1fr;gap:12px;padding:20px}
+  dialog #big{width:100%;height:100%;min-height:0}
+  dialog nav{display:flex;justify-content:center;align-items:center;gap:28px}
+  dialog nav button{background:none;border:0;color:var(--maroon);font-family:'Inter Tight',system-ui,sans-serif;font-size:10.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:8px}
 
-.lb{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;background:#fff;padding:24px}
-.lb.on{display:flex}
-.lb .bar{display:flex;justify-content:space-between;gap:24px}
-.lb button{border:0;background:none;padding:4px 0;cursor:pointer}
-.lb .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:24px 0}
-.lb .stage img{height:100%;max-width:100%;object-fit:contain}
-.lb .nv{display:flex;justify-content:center;gap:40px}
-
-/* tablet: same collage, slightly tighter */
-@media(max-width:1000px){
-  .row{--gap:8px}
-}
-/* mobile: single column stack, full width, tight gaps, space between clusters */
-@media(max-width:760px){
-  .intro p,.intro .meta{grid-column:1/-1}
-  .intro .meta{margin-top:32px}
-  .row{display:flex;flex-direction:column;gap:8px;margin-bottom:56px}
-  .row .f{width:100%;margin-top:0}
-}
-@media(prefers-reduced-motion:reduce){.f{opacity:1;transform:none;transition:none}}
+  @media (max-width:640px){ .grid{grid-template-columns:repeat(2,1fr)} }
+  @media (prefers-reduced-motion:reduce){ .tile img{transition:none} .tile:hover img{transform:none} }
 </style>
 </head>
 <body>
 
 <div id="site-header"></div>
 
-<div class="wrap">
-
-  <section class="intro" id="about">
-    <p>a quiet selection of recent work. photographs on film and digital, made with intention and left with room to breathe.</p>
-    <p class="meta">gallery<br>30 photographs<br>2026</p>
-  </section>
-
-  <main class="grid" id="gallery">
-  <div class="row" style="--mb:clamp(60px,9vw,140px)">
-    <figure class="f" style="--s:1;--sp:12"><button type="button" aria-label="view photo 01"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 3 2%27/%3E" width="300" height="200" alt="photo 01" decoding="async"></button></figure>
-  </div>
-  <div class="row" style="--mb:clamp(60px,9vw,140px)">
-    <figure class="f" style="--s:1;--sp:4"><button type="button" aria-label="view photo 02"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 2 3%27/%3E" width="200" height="300" alt="photo 02" decoding="async"></button></figure>
-    <figure class="f" style="--s:6;--sp:2;--mt:clamp(60px,10vw,150px)"><button type="button" aria-label="view photo 03"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 2 3%27/%3E" width="200" height="300" alt="photo 03" decoding="async"></button></figure>
-  </div>
-  <div class="row" style="--mb:clamp(80px,11vw,170px)">
-    <figure class="f" style="--s:1;--sp:2"><button type="button" aria-label="view photo 04"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 2 3%27/%3E" width="200" height="300" alt="photo 04" decoding="async"></button></figure>
-    <figure class="f" style="--s:4;--sp:6;--mt:clamp(30px,4vw,60px)"><button type="button" aria-label="view photo 05"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 3 2%27/%3E" width="300" height="200" alt="photo 05" decoding="async"></button></figure>
-    <figure class="f" style="--s:4;--sp:3;--r:2"><button type="button" aria-label="view photo 06"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 3 2%27/%3E" width="300" height="200" alt="photo 06" decoding="async"></button></figure>
-  </div>
-  <div class="row" style="--mb:clamp(60px,9vw,140px)">
-    <figure class="f" style="--s:2;--sp:3"><button type="button" aria-label="view photo 07"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 2 3%27/%3E" width="200" height="300" alt="photo 07" decoding="async"></button></figure>
-    <figure class="f" style="--s:7;--sp:2;--mt:clamp(40px,6vw,90px)"><button type="button" aria-label="view photo 08"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 3 2%27/%3E" width="300" height="200" alt="photo 08" decoding="async"></button></figure>
-    <figure class="f" style="--s:10;--sp:3"><button type="button" aria-label="view photo 09"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 2 3%27/%3E" width="200" height="300" alt="photo 09" decoding="async"></button></figure>
-  </div>
-  <div class="row" style="--mb:clamp(60px,9vw,140px)">
-    <figure class="f" style="--s:1;--sp:12"><button type="button" aria-label="view photo 10"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 3 2%27/%3E" width="300" height="200" alt="photo 10" decoding="async"></button></figure>
-  </div>
-  <div class="row" style="--mb:clamp(80px,12vw,180px)">
-    <figure class="f" style="--s:1;--sp:3"><button type="button" aria-label="view photo 11"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 3 2%27/%3E" width="300" height="200" alt="photo 11" decoding="async"></button></figure>
-    <figure class="f" style="--s:4;--sp:2"><button type="button" aria-label="view photo 12"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 2 3%27/%3E" width="200" height="300" alt="photo 12" decoding="async"></button></figure>
-    <figure class="f" style="--s:6;--sp:2"><button type="button" aria-label="view photo 13"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 2 3%27/%3E" width="200" height="300" alt="photo 13" decoding="async"></button></figure>
-  </div>
-  <div class="row" style="--mb:clamp(60px,9vw,140px)">
-    <figure class="f" style="--s:1;--sp:4"><button type="button" aria-label="view photo 14"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 2 3%27/%3E" width="200" height="300" alt="photo 14" decoding="async"></button></figure>
-    <figure class="f" style="--s:6;--sp:5;--mt:clamp(60px,9vw,140px)"><button type="button" aria-label="view photo 15"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 3 2%27/%3E" width="300" height="200" alt="photo 15" decoding="async"></button></figure>
-  </div>
-  <div class="row" style="--mb:clamp(80px,11vw,170px)">
-    <figure class="f" style="--s:2;--sp:9"><button type="button" aria-label="view photo 16"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 3 2%27/%3E" width="300" height="200" alt="photo 16" decoding="async"></button></figure>
-  </div>
-  <div class="row" style="--mb:clamp(60px,9vw,140px)">
-    <figure class="f" style="--s:1;--sp:3"><button type="button" aria-label="view photo 17"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 2 3%27/%3E" width="200" height="300" alt="photo 17" decoding="async"></button></figure>
-    <figure class="f" style="--s:7;--sp:2;--mt:clamp(50px,8vw,120px)"><button type="button" aria-label="view photo 18"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 2 3%27/%3E" width="200" height="300" alt="photo 18" decoding="async"></button></figure>
-    <figure class="f" style="--s:9;--sp:4;--r:2"><button type="button" aria-label="view photo 19"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 3 2%27/%3E" width="300" height="200" alt="photo 19" decoding="async"></button></figure>
-  </div>
-  <div class="row" style="--mb:clamp(60px,9vw,140px)">
-    <figure class="f" style="--s:1;--sp:12"><button type="button" aria-label="view photo 20"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 3 2%27/%3E" width="300" height="200" alt="photo 20" decoding="async"></button></figure>
-  </div>
-  <div class="row" style="--mb:clamp(80px,12vw,180px)">
-    <figure class="f" style="--s:1;--sp:5;--mt:clamp(40px,6vw,90px)"><button type="button" aria-label="view photo 21"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 2 3%27/%3E" width="200" height="300" alt="photo 21" decoding="async"></button></figure>
-    <figure class="f" style="--s:7;--sp:3"><button type="button" aria-label="view photo 22"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 2 3%27/%3E" width="200" height="300" alt="photo 22" decoding="async"></button></figure>
-    <figure class="f" style="--s:7;--sp:5;--r:2"><button type="button" aria-label="view photo 23"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 3 2%27/%3E" width="300" height="200" alt="photo 23" decoding="async"></button></figure>
-  </div>
-  <div class="row" style="--mb:clamp(60px,9vw,140px)">
-    <figure class="f" style="--s:3;--sp:8"><button type="button" aria-label="view photo 24"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 3 2%27/%3E" width="300" height="200" alt="photo 24" decoding="async"></button></figure>
-  </div>
-  <div class="row" style="--mb:clamp(80px,11vw,170px)">
-    <figure class="f" style="--s:2;--sp:2;--mt:clamp(40px,6vw,90px)"><button type="button" aria-label="view photo 25"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 2 3%27/%3E" width="200" height="300" alt="photo 25" decoding="async"></button></figure>
-    <figure class="f" style="--s:4;--sp:3"><button type="button" aria-label="view photo 26"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 2 3%27/%3E" width="200" height="300" alt="photo 26" decoding="async"></button></figure>
-    <figure class="f" style="--s:7;--sp:3;--mt:clamp(60px,9vw,140px)"><button type="button" aria-label="view photo 27"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 2 3%27/%3E" width="200" height="300" alt="photo 27" decoding="async"></button></figure>
-  </div>
-  <div class="row" style="--mb:clamp(60px,9vw,140px)">
-    <figure class="f" style="--s:1;--sp:7"><button type="button" aria-label="view photo 28"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 3 2%27/%3E" width="300" height="200" alt="photo 28" decoding="async"></button></figure>
-    <figure class="f" style="--s:9;--sp:3;--mt:clamp(80px,12vw,180px)"><button type="button" aria-label="view photo 29"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 2 3%27/%3E" width="200" height="300" alt="photo 29" decoding="async"></button></figure>
-  </div>
-  <div class="row" style="--mb:clamp(120px,18vw,260px)">
-    <figure class="f" style="--s:3;--sp:7"><button type="button" aria-label="view photo 30"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 3 2%27/%3E" width="300" height="200" alt="photo 30" decoding="async"></button></figure>
-  </div>
-  </main>
-
+<div class="page-header">
+  <h1>Gallery</h1>
+  <p>moments, quietly kept</p>
 </div>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="photo viewer">
-  <div class="bar"><span id="ct"></span><button type="button" id="x">close</button></div>
-  <div class="stage"><img id="li" alt=""></div>
-  <div class="nv"><button type="button" id="pv">prev</button><button type="button" id="nx">next</button></div>
-</div>
+<main><div class="grid" id="grid"></div></main>
+
+<dialog id="viewer" aria-label="Photo viewer">
+  <img id="big" alt="">
+  <nav>
+    <button id="prev">previous</button>
+    <button id="close">close</button>
+    <button id="next">next</button>
+  </nav>
+</dialog>
 
 <script>
-// Lightbox reads photos straight from the grid, so just swap each <img src> for your real file.
-// Optional: add data-full="big-version.jpg" on an <img> to show a larger file in the lightbox.
-const imgs=[...document.querySelectorAll('.f img')];
-const lb=document.getElementById('lb'),li=document.getElementById('li'),ct=document.getElementById('ct');
-let cur=0;
-const pad=n=>String(n).padStart(2,'0');
-function show(i){
-  cur=(i+imgs.length)%imgs.length;
-  const im=imgs[cur];
-  li.src=im.dataset.full||im.currentSrc||im.src;
-  li.alt=im.alt;
-  li.style.setProperty('--g',im.style.getPropertyValue('--g'));
-  ct.textContent=pad(cur+1)+' / '+pad(imgs.length);
+// Gradient colors for tiles
+const GRADIENTS = [
+  'radial-gradient(ellipse at 70% 25%, #c4722a 0%, #5a3414 45%, #0d0806 85%)',
+  'radial-gradient(ellipse at 68% 30%, #4a7396 0%, #1d3346 45%, #070b10 85%)',
+  'radial-gradient(ellipse at 68% 30%, #968766 0%, #3d3727 45%, #0e0d09 85%)',
+  'radial-gradient(ellipse at 68% 30%, #a84b5e 0%, #4a1f2b 45%, #10050a 85%)',
+  'radial-gradient(ellipse at 68% 30%, #2b8a82 0%, #0f4442 45%, #020d0d 85%)',
+  'radial-gradient(ellipse at 68% 30%, #dfa05a 0%, #6a4720 45%, #0d0805 85%)',
+  'linear-gradient(135deg, #8b6f47 0%, #3d2f1e 50%, #1a1410 100%)',
+  'radial-gradient(ellipse at 65% 35%, #7a9eb8 0%, #2d4a5e 45%, #0a1216 85%)',
+  'linear-gradient(160deg, #b08968 0%, #5c462f 50%, #221a12 100%)',
+  'radial-gradient(ellipse at 70% 30%, #c95d6a 0%, #5a2730 45%, #160a0d 85%)',
+  'linear-gradient(135deg, #3a6b6b 0%, #1a3333 50%, #080f0f 100%)',
+  'radial-gradient(ellipse at 68% 30%, #d4a574 0%, #6b5339 45%, #1a160f 85%)',
+  'linear-gradient(160deg, #9d7b5a 0%, #4a3827 50%, #1b1410 100%)',
+  'radial-gradient(ellipse at 70% 25%, #a66f88 0%, #4d3340 45%, #120d10 85%)',
+  'linear-gradient(135deg, #5a8585 0%, #2a4040 50%, #0d1414 100%)',
+  'radial-gradient(ellipse at 68% 30%, #b88a5e 0%, #5c4530 45%, #18130d 85%)',
+  'linear-gradient(160deg, #8b6f54 0%, #42342a 50%, #17120e 100%)',
+  'radial-gradient(ellipse at 70% 30%, #9a5f72 0%, #452b35 45%, #100a0d 85%)',
+  'linear-gradient(135deg, #4a7676 0%, #233838 50%, #0c1212 100%)',
+  'radial-gradient(ellipse at 68% 30%, #c89865 0%, #634c33 45%, #1a140e 85%)',
+  'linear-gradient(160deg, #a5826a 0%, #523f33 50%, #1d1612 100%)',
+  'radial-gradient(ellipse at 70% 25%, #b46f86 0%, #543544 45%, #140d11 85%)',
+  'linear-gradient(135deg, #5f9090 0%, #2d4545 50%, #0e1515 100%)',
+  'radial-gradient(ellipse at 68% 30%, #d4a26e 0%, #6a5137 45%, #1b150f 85%)',
+  'linear-gradient(160deg, #96745c 0%, #483a2d 50%, #19140f 100%)',
+  'radial-gradient(ellipse at 70% 30%, #a8657a 0%, #4f3039 45%, #130c0e 85%)',
+  'linear-gradient(135deg, #6b9d9d 0%, #344e4e 50%, #101717 100%)',
+  'radial-gradient(ellipse at 68% 30%, #bfa079 0%, #5f503d 45%, #19150f 85%)',
+  'linear-gradient(160deg, #876f5d 0%, #413731 50%, #17130f 100%)',
+  'radial-gradient(ellipse at 70% 25%, #9f5f70 0%, #4a2d35 45%, #110b0d 85%)'
+];
+
+const grid = document.getElementById('grid');
+const viewer = document.getElementById('viewer');
+const big = document.getElementById('big');
+const tiles = [];
+let current = 0;
+
+for (let n = 1; n <= 30; n++) {
+  const gradient = GRADIENTS[n - 1];
+
+  const tile = document.createElement('button');
+  tile.className = 'tile';
+  tile.setAttribute('aria-label', 'Open photo ' + n);
+  tile.style.background = gradient;
+
+  tile.onclick = () => { 
+    show(n - 1);
+    viewer.showModal(); 
+  };
+  
+  grid.appendChild(tile);
+  tiles.push(tile);
 }
-function openLb(i){show(i);lb.classList.add('on');document.body.style.overflow='hidden'}
-function closeLb(){lb.classList.remove('on');document.body.style.overflow=''}
-imgs.forEach((im,i)=>im.closest('button').addEventListener('click',()=>openLb(i)));
-document.getElementById('x').onclick=closeLb;
-document.getElementById('pv').onclick=()=>show(cur-1);
-document.getElementById('nx').onclick=()=>show(cur+1);
-document.addEventListener('keydown',e=>{
-  if(!lb.classList.contains('on'))return;
-  if(e.key==='Escape')closeLb();
-  if(e.key==='ArrowLeft')show(cur-1);
-  if(e.key==='ArrowRight')show(cur+1);
+
+function show(index) {
+  current = (index + 30) % 30;
+  const gradient = GRADIENTS[current];
+  big.style.background = gradient;
+  big.alt = 'Photo ' + (current + 1);
+}
+
+document.getElementById('prev').onclick = () => show(current - 1);
+document.getElementById('next').onclick = () => show(current + 1);
+document.getElementById('close').onclick = () => viewer.close();
+
+viewer.addEventListener('keydown', e => {
+  if (e.key === 'Escape') viewer.close();
+  if (e.key === 'ArrowLeft') show(current - 1);
+  if (e.key === 'ArrowRight') show(current + 1);
 });
-
-// placeholder colors (delete these 2 lines + the background rule above once real photos are in)
-const PAL=['#c4722a','#4a7aa0','#8a7a58','#a04458','#2a8a80','#d9a058']; // orange, blue, khaki, rose, teal, gold
-imgs.forEach((im,i)=>im.style.setProperty('--g',PAL[i%PAL.length]));
-
-// fade-in on scroll
-const figs=document.querySelectorAll('.f');
-if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
-  }),{rootMargin:'0px 0px -8% 0px'});
-  figs.forEach(f=>io.observe(f));
-}else figs.forEach(f=>f.classList.add('in'));
 </script>
+
 <div id="site-footer"></div>
 <script src="components/components.js"></script>
+
 </body>
 </html>
